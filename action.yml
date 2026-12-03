@@ -1,0 +1,60 @@
+name: Workflow Cleanup Action
+author: Krr0ptioN
+description: Remove completed GitHub Actions runs for merged pull requests by conclusion and merge-relative retention.
+branding:
+  icon: trash-2
+  color: gray-dark
+inputs:
+  token:
+    description: GitHub token with actions:write and pull-requests:read permissions.
+    required: true
+  repository:
+    description: Target repository in owner/name format. Defaults to the current repository.
+    required: false
+  pull-request-number:
+    description: Limit cleanup to this PR number. The number is inferred for pull_request events.
+    required: false
+  run-event:
+    description: Workflow run event to scan.
+    required: false
+    default: pull_request
+  delete-failed-runs:
+    description: Delete matching failed runs immediately after the associated PR merges.
+    required: false
+    default: 'true'
+  failed-conclusions:
+    description: Comma-separated run conclusions treated as failed.
+    required: false
+    default: failure,timed_out,startup_failure
+  delete-successful-runs:
+    description: Delete successful runs after their associated PR has been merged for retention-days.
+    required: false
+    default: 'true'
+  successful-conclusions:
+    description: Comma-separated successful conclusions eligible for retention cleanup.
+    required: false
+    default: success
+  retention-days:
+    description: Number of days after PR merge to retain successful runs. Zero deletes immediately.
+    required: false
+    default: '7'
+  max-runs-to-scan:
+    description: Maximum completed runs to inspect per invocation (GitHub returns at most 1000 per query).
+    required: false
+    default: '1000'
+  dry-run:
+    description: Log eligible runs without deleting them.
+    required: false
+    default: 'false'
+outputs:
+  runs-scanned:
+    description: Completed workflow runs inspected.
+  runs-eligible:
+    description: Runs matching the configured cleanup policy.
+  runs-deleted:
+    description: Runs successfully deleted.
+  runs-failed-to-delete:
+    description: Eligible runs that could not be deleted.
+runs:
+  using: node24
+  main: dist/index.js

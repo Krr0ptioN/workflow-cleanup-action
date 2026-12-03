@@ -1,0 +1,31 @@
+{
+  "name": "workflow-cleanup-action",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A reusable GitHub Action for cleaning workflow runs associated with merged pull requests.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Krr0ptioN/workflow-cleanup-action.git"
+  },
+  "homepage": "https://github.com/Krr0ptioN/workflow-cleanup-action#readme",
+  "bugs": {
+    "url": "https://github.com/Krr0ptioN/workflow-cleanup-action/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json && ncc build lib/index.js --out dist --license licenses.txt",
+    "check": "tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.2",
+    "@actions/github": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vercel/ncc": "^0.38.4",
+    "typescript": "^5.9.3"
+  }
+}
